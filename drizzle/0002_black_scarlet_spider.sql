@@ -1,0 +1,1 @@
+ALTER TABLE "users" ADD COLUMN "pending_referrer_telegram_id" bigint;

@@ -1,0 +1,27 @@
+{
+  "name": "ora",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": ["apps/*", "packages/*"],
+  "overrides": {
+    "valibot": "^1.4.2",
+    "postcss": "^8.5.10"
+  },
+  "scripts": {
+    "db:build": "npm run build --workspace packages/db",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "npm run db:build && tsx scripts/migrate.ts",
+    "db:seed": "npm run db:build && tsx scripts/seed.ts",
+    "dev:bot": "npm run db:build && npm run dev --workspace apps/bot",
+    "dev:web": "npm run db:build && npm run dev --workspace apps/web",
+    "build:bot": "npm run db:build && npm run build --workspace apps/bot",
+    "build:web": "npm run db:build && npm run build --workspace apps/web"
+  },
+  "devDependencies": {
+    "drizzle-kit": "^0.31.10",
+    "dotenv": "^16.4.5",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
